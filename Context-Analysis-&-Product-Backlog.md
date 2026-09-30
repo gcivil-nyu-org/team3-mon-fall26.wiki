@@ -24,25 +24,25 @@ The Minimum Viable Product focuses on delivering a functional end-to-end loop fo
 
 Each Epic includes developer-ready User Stories written using Behavior-Driven Development format. Once finalized below, these will be converted into live tickets in our ZenHub.
 
-* **Epic 1: Register and Manage an Account**
+* **[Epic 1: Register and Manage an Account — #1](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/1)**
   * **Summary:** Covers the foundational user identity and profile system. It enables users to securely register, log in, and maintain a personal profile with athletic tags to give the community context when organizing or joining meetups.
   * **User Stories**
-* **Epic 2: Discover Parks and Facilities**
+* **[Epic 2: Discover Parks and Facilities — #2](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/2)**
   * **Summary:** Provides the core spatial directory for the platform, seeded by NYC Parks Open Data. Allows users to browse an interactive map and list view to find parks and filter by specific athletic amenities.
   * **User Stories**
-* **Epic 3: Create and Manage Recreational Events**
+* **[Epic 3: Create and Manage Recreational Events — #3](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/3)**
   * **Summary:** Enables authenticated event organizers to generate public meetups tied to specific NYC park locations. Encompasses the entire lifecycle of an event including setting details, updating times, or canceling.
   * **User Stories**
-* **Epic 4: Join and Manage Event Participation**
+* **[Epic 4: Join and Manage Event Participation — #4](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/4)**
   * **Summary:** Handles the attendee side of recreational events. Allows users to browse upcoming events, signal attendance via RSVPs, enforce strict capacity limits, and display attendee rosters.
   * **User Stories**
-* **Epic 5: Coordinate Through Event Discussions**
+* **[Epic 5: Coordinate Through Event Discussions — #5](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/5)**
   * **Summary:** Introduces the social communication layer necessary for organizing sports. Provides a dedicated in-app discussion thread on each event page for logistical coordination.
   * **User Stories**
-* **Epic 6: Rate and Review Parks**
+* **[Epic 6: Rate and Review Parks — #6](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/6)**
   * **Summary:** Builds the community feedback loop for public infrastructure. Allows users to submit and read text reviews and 1-5 star ratings regarding facility conditions (e.g., lighting, court surfaces).
   * **User Stories**
-* **Epic 7: Administer Parks and Moderate the Community**
+* **[Epic 7: Administer Parks and Moderate the Community — #7](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/7)**
   * **Summary:** Provides platform administrators with the tools necessary to maintain a safe and accurate environment, including manual data entry, content moderation, and user management.
   * **User Stories**
 
