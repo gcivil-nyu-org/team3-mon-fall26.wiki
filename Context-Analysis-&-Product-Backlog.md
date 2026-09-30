@@ -19,30 +19,34 @@ The Minimum Viable Product focuses on delivering a functional end-to-end loop fo
 * **Park Reviews:** 1–5 star ratings and text reviews for facility conditions.
 * **Administration:** Maintain park information, handle user reports, moderate content, and manage user statuses.
 
-## 4. Epics
-*The following Epics define the high-level architecture of the MVP. To maintain a Single Source of Truth, all granular Success Criteria, Definitions of Done, and progress tracking are strictly maintained on our **[ZenHub Agile Board](link-to-your-zenhub)**.*
+## 4. Epics & User Stories
+*The following Epics define the high-level architecture of the MVP. To maintain a Single Source of Truth, all granular Success Criteria, Definitions of Done, and progress tracking are strictly maintained on Github issues which are also directly linked to the **[ZenHub Agile Board](link-to-your-zenhub)**.*
+
+Each Epic includes developer-ready User Stories written using Behavior-Driven Development format. Once finalized below, these will be converted into live tickets in our ZenHub.
 
 * **Epic 1: Register and Manage an Account**
   * **Summary:** Covers the foundational user identity and profile system. It enables users to securely register, log in, and maintain a personal profile with athletic tags to give the community context when organizing or joining meetups.
+  * **User Stories**
 * **Epic 2: Discover Parks and Facilities**
   * **Summary:** Provides the core spatial directory for the platform, seeded by NYC Parks Open Data. Allows users to browse an interactive map and list view to find parks and filter by specific athletic amenities.
+  * **User Stories**
 * **Epic 3: Create and Manage Recreational Events**
   * **Summary:** Enables authenticated event organizers to generate public meetups tied to specific NYC park locations. Encompasses the entire lifecycle of an event including setting details, updating times, or canceling.
+  * **User Stories**
 * **Epic 4: Join and Manage Event Participation**
   * **Summary:** Handles the attendee side of recreational events. Allows users to browse upcoming events, signal attendance via RSVPs, enforce strict capacity limits, and display attendee rosters.
+  * **User Stories**
 * **Epic 5: Coordinate Through Event Discussions**
   * **Summary:** Introduces the social communication layer necessary for organizing sports. Provides a dedicated in-app discussion thread on each event page for logistical coordination.
+  * **User Stories**
 * **Epic 6: Rate and Review Parks**
   * **Summary:** Builds the community feedback loop for public infrastructure. Allows users to submit and read text reviews and 1-5 star ratings regarding facility conditions (e.g., lighting, court surfaces).
+  * **User Stories**
 * **Epic 7: Administer Parks and Moderate the Community**
   * **Summary:** Provides platform administrators with the tools necessary to maintain a safe and accurate environment, including manual data entry, content moderation, and user management.
+  * **User Stories**
 
----
-
-## 5. Decomposed User Stories (Sprint 2 Focus)
 *(As per Sprint 2 deliverables, Epic X is actively being decomposed into developer-ready User Stories using Behavior-Driven Development format. Once finalized below, these will be converted into live tickets in our ZenHub).*
-
-### Decomposed Epic: Epic X (<epic_name>)
 
 ---
 
