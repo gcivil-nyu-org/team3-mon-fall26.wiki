@@ -63,7 +63,7 @@ To ensure timely delivery of the core platform, the following features have been
 ---
 
 ## 7. Project Resources
-* [Project Definition Document]()
+* [Project Definition Document](https://docs.google.com/document/d/1BfHBYla-dU-amxt7BIrivknS1vZK7fEeEvyuJq8Ab9w/edit?usp=sharing)
 * [Figma Designs](https://www.figma.com/design/1rCSW2Rnvh0Ekj73DpcbAA/NYC-Active?node-id=0-1)
 * [Canva Presentation](https://canva.link/6xh3vlnsb41yfqd)
-* [Daily Scrum Notes]()
+* [Daily Scrum Notes](https://docs.google.com/spreadsheets/d/1EWnOF7RVhVBmi0xAE64vevdme6Sshxwj_G8zyDA-rKM/edit?usp=sharing)
