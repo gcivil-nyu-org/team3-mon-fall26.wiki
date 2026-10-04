@@ -59,11 +59,21 @@ The Minimum Viable Product focuses on delivering a functional end-to-end loop fo
 
 * **[Epic 4: Join and Manage Event Participation — #4](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/4)**
   * **Summary:** Handles the attendee side of recreational events. Allows users to browse upcoming events, signal attendance via RSVPs, enforce strict capacity limits, and display attendee rosters.
-  * **User Stories:** *(User stories will be populated soon)*
+  * **User Stories:**
+    * **[Browse Upcoming Events — #29](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/29):** As an unauthenticated or authenticated user, I want to browse upcoming public events and inspect their activity, schedule, location, and availability so that I can find recreational activities that match my interests and schedule.
+    * **[RSVP and Join Event — #30](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/30):** As an authenticated recreational participant, I want to join an available event with open spots so that I can secure my attendance and be added to the event roster.
+    * **[Enforce Capacity Limit and Handle Concurrent Joins — #31](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/31):** As an event organizer, I want strict participant limits enforced during RSVPs so that events do not exceed capacity even when multiple authenticated recreational participants attempt to join simultaneously.
+    * **[Cancel Personal RSVP — #32](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/32):** As an authenticated recreational participant, I want to cancel my own RSVP to an event so that I can signal I am no longer attending and free up a spot for others.
+    * **[View Attendee Roster and Remove Participant — #33](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/33):** As an event organizer, I want to view the attendee roster and remove recreational participants if necessary so that I can monitor attendance and ensure only eligible players participate.
 
 * **[Epic 5: Coordinate Through Event Discussions — #5](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/5)**
   * **Summary:** Introduces the social communication layer necessary for organizing sports. Provides a dedicated in-app discussion thread on each event page for logistical coordination.
-  * **User Stories:** *(User stories will be populated soon)*
+  * **User Stories:** 
+    * **[View Event Discussion Thread — #34](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/34):** As an authenticated recreational participant or event organizer, I want to view the dedicated discussion thread on the event page so that I can read logistic updates, questions, and announcements relevant to the activity.
+    * **[Post Message to Event Discussion — #35](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/35):** As an authenticated recreational participant or event organizer, I want to post a message into the event discussion thread so that I can communicate details, ask questions, or coordinate logistics with other attendees.
+    * **[Post Organizer Announcements — #36](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/36):** As an event organizer, I want to post prioritized announcements within my event discussion thread so that critical logistics such as court changes or weather updates are clearly visible to attendees.
+    * **[Edit and Delete Own Discussion Message — #37](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/37):** As an authenticated recreational participant or event organizer, I want to edit or delete messages that I previously posted so that I can correct errors or remove outdated information.
+    * **[Moderate Discussion Content — #38](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/38):** As an administrator, I want to delete inappropriate messages posted by any user so that the recreational platform maintains a safe and respectful communication environment.
 
 * **[Epic 6: Rate and Review Parks — #6](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/6)**
   * **Summary:** Builds the community feedback loop for public infrastructure. Allows users to submit and read text reviews and 1-5 star ratings regarding facility conditions (e.g., lighting, court surfaces).
