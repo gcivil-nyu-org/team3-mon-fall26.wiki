@@ -77,7 +77,12 @@ The Minimum Viable Product focuses on delivering a functional end-to-end loop fo
 
 * **[Epic 6: Rate and Review Parks — #6](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/6)**
   * **Summary:** Builds the community feedback loop for public infrastructure. Allows users to submit and read text reviews and 1-5 star ratings regarding facility conditions (e.g., lighting, court surfaces).
-  * **User Stories:** *(User stories will be populated soon)*
+  * **User Stories:**
+    * **[View Park Reviews and Ratings — #39](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/39):** As a recreational participant, I want to read park-specific reviews and ratings so that I can assess facility conditions before visiting.
+    * **[Submit Park Review — #40](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/40):** As an authenticated recreational participant, I want to submit a 1–5 star rating and text review so that I can share useful feedback about a park.
+    * **[Edit and Delete Own Park Review — #41](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/41):** As an authenticated recreational participant, I want to edit or delete my own reviews so that I can correct mistakes or remove outdated feedback.
+    * **[Park Rating Summary — #42](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/42):** As a recreational participant, I want a park's displayed rating to reflect its current valid reviews so that the summary stays accurate.
+    * **[Moderate Park Reviews — #43](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/43):** As an administrator, I want to remove inappropriate park reviews so that feedback remains useful and respectful.
 
 * **[Epic 7: Administer Parks and Moderate the Community — #7](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/7)**
   * **Summary:** Provides platform administrators with the tools necessary to maintain a safe and accurate environment, including manual data entry, content moderation, and user management.
