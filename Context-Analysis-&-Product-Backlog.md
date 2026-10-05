@@ -4,7 +4,8 @@ This document outlines the product scope, target personas, and Agile requirement
 
 ## 1. High-Level Context Diagram
 *(Insert your drawn context diagram here showing the Personas, the NYC Open Data source, and the 7 Epics)*  
-![High-Level Context Diagram](https://canva.link/kj6xcd2db1yriul)
+<img width="1545" height="1999" alt="High Level Context Diagram - Team 3" src="https://github.com/user-attachments/assets/6806ccc9-4321-41fd-bd37-15c361c7638f" />
+
 
 ## 2. User Personas
 1. **Recreational Participants:** NYC residents, students, or visitors who want to discover parks, sports facilities, and recreational activities nearby. They need a way to filter parks by amenity and RSVP to local meetups.
