@@ -4,7 +4,7 @@ This document outlines the product scope, target personas, and Agile requirement
 
 ## 1. High-Level Context Diagram
 *(Insert your drawn context diagram here showing the Personas, the NYC Open Data source, and the 7 Epics)*  
-<img width="1545" height="1999" alt="High Level Context Diagram - Team 3" src="https://github.com/user-attachments/assets/6806ccc9-4321-41fd-bd37-15c361c7638f" />
+<img width="700" alt="High Level Context Diagram - Team 3" src="https://github.com/user-attachments/assets/6806ccc9-4321-41fd-bd37-15c361c7638f" />
 
 
 ## 2. User Personas
