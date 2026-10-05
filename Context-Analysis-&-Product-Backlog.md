@@ -3,8 +3,7 @@
 This document outlines the product scope, target personas, and Agile requirements for the NYC Active platform.
 
 ## 1. High-Level Context Diagram
-<img width="700" alt="High Level Context Diagram - Team 3" src="https://github.com/user-attachments/assets/6806ccc9-4321-41fd-bd37-15c361c7638f" />
-
+<img width="700" alt="High Level Context Diagram - Team 3" src="src="https://github.com/user-attachments/assets/f477f6a2-0690-43a2-97a1-d466a399fe18" />
 
 ## 2. User Personas
 1. **Recreational Participants:** NYC residents, students, or visitors who want to discover parks, sports facilities, and recreational activities nearby. They need a way to filter parks by amenity and RSVP to local meetups.
