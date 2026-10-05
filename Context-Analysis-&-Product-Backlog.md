@@ -86,7 +86,16 @@ The Minimum Viable Product focuses on delivering a functional end-to-end loop fo
 
 * **[Epic 7: Administer Parks and Moderate the Community — #7](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/7)**
   * **Summary:** Provides platform administrators with the tools necessary to maintain a safe and accurate environment, including manual data entry, content moderation, and user management.
-  * **User Stories:** *(User stories will be populated soon)*
+  * **User Stories:**
+    * **[Admin-Only Access Controls — #44](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/44):** As an administrator, I want administrative tools restricted to my role so that participants and organizers cannot change protected data.
+    * **[Maintain Park Facility Information — #45](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/45):** As an administrator, I want to add missing facilities and update existing park information so that the directory stays accurate.
+    * **[Report Content or Users — #46](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/46):** As an authenticated user, I want to report problematic content or accounts so that administrators can review them.
+    * **[Review and Resolve Reports — #47](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/47):** As an administrator, I want to review and resolve reports so that harmful content and accounts receive a clear outcome.
+    * **[Moderate Reported Events — #48](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/48):** As an administrator, I want to correct or remove reported events so that invalid or inappropriate event information does not remain visible.
+    * **[Manage User Roles and Account Access — #49](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/49):** As an administrator, I want to inspect accounts and change roles or access status so that abusive accounts can be restricted.
+    * **[Publish Platform Announcements — #50](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/50):** As an administrator, I want to publish announcements so that users can receive platform-wide updates.
+    * **[View Platform Metrics — #51](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/51):** As an administrator, I want to view platform metrics so that I can monitor usage and moderation work.
+    * **[View Administrative Audit Trail — #52](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/52):** As an administrator, I want to see who made administrative changes and when so that moderation and data edits are traceable.
 
 ---
 
