@@ -1,5 +1,7 @@
 Architecture descriptions for NYC Active's seven epics.
 
+Use the [Epic Architecture Template](Epic-Architecture-Template) when adding or updating an epic's description.
+
 ## Epic 1 Register and Manage an Account
 
 Architecture description pending.

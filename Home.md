@@ -10,5 +10,6 @@ This wiki acts as our team's Single Source of Truth for product requirements, sy
   * *Overall system design and diagrams.*
 * **[Epic architectures](Epic-Architectures)**
   * *Individual architecture descriptions for all seven epics.*
+  * [Epic Architecture Template](Epic-Architecture-Template)
 * **[Developer Setup & Git Workflow](Developer-Setup-and-Git-Workflow)**
   * *Local environment configuration and Git branching rules.*
