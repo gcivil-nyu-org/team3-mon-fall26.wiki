@@ -1,5 +1,5 @@
 Architecture descriptions and system design for NYC Active.
 
-## Epic architecture descriptions
+## Epic architectures
 
-- [Epic 7: Administer Parks and Moderate the Community](Epic-7-Administer-Parks-and-Moderate-the-Community)
+Browse [Epic architectures](Epic-Architectures) for the individual epic descriptions.
