@@ -42,19 +42,19 @@ Architecture description pending.
 
 This epic gives NYC Active administrators the tools to maintain accurate park information, review reports, moderate inappropriate content, and manage abusive accounts. Participants and event organizers can report concerns, while administrators decide how to address them.
 
-This design builds on the project's Django application and reuses the accounts, parks, events, discussions, and reviews managed by the other epics.
+This design reuses the accounts, parks, events, discussions, and reviews managed by the other epics.
 
 ### System components
 
-The interface will include a report form for users and an administration area for authorized administrators. Django views and forms will validate requests, check permissions, and coordinate changes. Django models and the ORM will read and update the application database.
+The interface will include a report form for users and an administration area for authorized administrators. Backend components will validate requests, check permissions, and coordinate changes. Data models will read and update the application database.
 
-Django's built-in administration interface can support basic park and account management. A dedicated moderation view will bring reported content, report details, and resolution actions together. Django authentication and permissions will control access to both interfaces. Administrative permission will be distinct from the ability to organize an event, and every administrative request will be checked on the server.
+A shared administration interface can support basic park and account management. A dedicated moderation view will bring reported content, report details, and resolution actions together. Authentication and permission checks will control access to both interfaces. Administrative permission will be distinct from the ability to organize an event, and every administrative request will be checked on the server.
 
 ### Maintain parks and facilities
 
 An administrator will open the park management interface, select an existing park or facility, and submit corrections to its information or amenities. Administrators will also be able to add facilities or amenities missing from the imported NYC Parks data.
 
-Django will validate the submitted fields and relationships before saving the change. Invalid entries will display an error without changing the existing record. Successful changes will update the shared directory records used by Epic 2, so the revised information appears in park details and relevant searches. Administrative changes will also create an audit entry.
+The server will validate the submitted fields and relationships before saving the change. Invalid entries will display an error without changing the existing record. Successful changes will update the shared directory records used by Epic 2, so the revised information appears in park details and relevant searches. Administrative changes will also create an audit entry.
 
 ### Submit and review reports
 
@@ -64,13 +64,13 @@ A Report record will contain the reporter, the target type and identifier, the r
 
 ### Moderate events comments and reviews
 
-An administrator reviewing a report will be able to correct a reported event description or remove inappropriate events, comments, and reviews from public view. Django will check the administrator's permissions, validate the action, and update the affected record.
+An administrator reviewing a report will be able to correct a reported event description or remove inappropriate events, comments, and reviews from public view. The server will check the administrator's permissions, validate the action, and update the affected record.
 
 Removed content will be excluded from public listings, direct detail views, and review-rating calculations. A removed event will no longer accept new RSVPs. Report and audit records will retain enough information to explain the decision. The content change, report resolution, and audit entry should be saved together so a partially completed action does not leave inconsistent records.
 
 ### Manage user accounts
 
-Administrators will be able to inspect accounts and change authorized roles or active status. This will reuse the account records from Epic 1 and Django's permission system.
+Administrators will be able to inspect accounts and change authorized roles or active status. This will reuse the account records from Epic 1 and the application's access controls.
 
 Suspending an account will prevent login and authenticated actions, including requests from an existing session.
 
@@ -98,7 +98,7 @@ The following choices need team alignment. Once agreed, incorporate the final de
 - **Account removal:** The proposed approach is to deactivate abusive accounts and retain necessary references. Confirm how permanent removal should affect events, comments, reviews, and RSVP records owned by the user.
 - **Announcement placement:** Decide where administrative announcements should appear in the user interface.
 - **Platform metrics:** Proposed starting metrics are counts of active accounts, upcoming visible events, and unresolved reports. Confirm the final metrics and their definitions.
-- **Shared components:** Confirm the use of Django's administration interface for basic management and a dedicated moderation view. Align the Report, Announcement, and AuditEntry record names and relationships with the team's shared design.
+- **Shared components:** Confirm the shared administration interface for basic management and the dedicated moderation view. Align the Report, Announcement, and AuditEntry record names and relationships with the team's shared design.
 
 ### References
 
