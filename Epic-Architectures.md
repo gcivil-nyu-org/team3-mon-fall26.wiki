@@ -34,9 +34,71 @@ Architecture description pending.
 
 ## Epic 6 Rate and Review Parks
 
-Architecture description pending.
+### Purpose and scope
 
-[View epic requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/6).
+This epic lets recreational participants evaluate parks through community reviews and 1–5 star ratings. Reviews can describe conditions such as court surfaces, lighting, water fountains, and bathroom availability. Authenticated participants can submit feedback and edit or delete their own reviews. Administrators can remove inappropriate reviews.
+
+This design covers park reviews and ratings. Live condition reporting, expiring check-ins, and busy meters are outside this epic's scope.
+
+### System components
+
+The park detail page will display its review list and rating summary, a review form for authenticated users, and edit and delete controls for review owners. Administrative removal will use the moderation tools described in Epic 7.
+
+Backend components will load park-specific reviews, validate submissions, check ownership and administrative permissions, and calculate the rating summary. A shared Review record will contain the park, author, review text, rating, timestamps, and removal status if the team adopts the proposed retention policy. The server will derive the author from the authenticated account and enforce permissions on every write request.
+
+### View park reviews and ratings
+
+Opening a park detail page will load valid, visible reviews linked to that park's identifier. The page will show each review's text and rating, including any amenity feedback provided by its author. Reviews belonging to other parks will be excluded.
+
+The rating summary will use the same eligible review set as the list. A park with no valid reviews will display an unrated or empty state. A missing park will return a clear error instead of displaying another park's reviews.
+
+### Submit a park review
+
+An authenticated participant will submit review text and a rating from 1 to 5 for the selected park. The server will verify the account, confirm that the park exists, and validate the required text and rating range before saving the review.
+
+An unauthenticated request, missing text, or out-of-range rating will be rejected with a clear message, without saving a partial review. After a successful submission, the park page will refresh its review list and rating summary.
+
+### Edit and delete an owned review
+
+A review owner will be able to edit its text or rating, or delete the review. The server will verify ownership using the authenticated account and stored author before changing the record. Edits will follow the same validation rules as new submissions.
+
+Invalid edits and attempts by another participant will be rejected without changing the existing review. Successful edits will appear on the park page; deleted reviews will leave the visible list. Both actions will refresh the rating summary.
+
+### Update the park rating summary
+
+The server will calculate the displayed summary from the park's current valid, visible reviews. Creating, editing, deleting, or administratively removing a review will refresh both the list and summary from the current records.
+
+Removed reviews will not contribute to the summary. When the last valid review is removed, the page will return to the unrated state rather than retaining the previous rating or displaying a zero-star rating.
+
+### Moderate park reviews
+
+An authenticated administrator will be able to remove an inappropriate review through Epic 7's moderation interface. The server will check the administrator's role before applying the removal. Ordinary participants cannot use this action to remove another user's review.
+
+Moderation will update the same Review record used by this epic. Removed reviews will be excluded from public views and rating calculations. Any associated report resolution and administrative audit entry will follow Epic 7's workflow.
+
+### Dependencies
+
+Epic 6 depends on Epic 1 for authenticated accounts and permissions, Epic 2 for park records and the park detail page, and Epic 7 for administrative moderation, reports, and audit history. These workflows will share account, park, and review records.
+
+### Validation
+
+Implementation will be checked against stories #39–#43: reviews stay scoped to the selected park; valid submissions appear; invalid or unauthenticated submissions create no record; owners can edit and delete their reviews; unauthorized changes leave records unchanged; and administrator removal updates both the list and summary. Tests will cover summary refresh after each change and the empty state when no valid reviews remain. Relevant tests will pass before code review is completed.
+
+### For team review
+
+The following choices need team alignment. Once agreed, incorporate the final decisions into the relevant sections and remove this section.
+
+- **Review limit:** Decide whether a participant can have one review per park or multiple reviews. The proposed approach is one review per participant per park, with edits for updated feedback.
+- **Rating summary:** The proposed display is the arithmetic mean of eligible ratings plus the review count. Agree on rounding and display precision.
+- **Review removal:** Align owner deletion and administrator removal with Epic 7's proposed hidden or removed status. Confirm which records should be retained and how removed reviews are prevented from reappearing through edits.
+
+### References
+
+- [Epic 6 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/6)
+- Stories: [View reviews #39](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/39), [Submit review #40](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/40), [Edit and delete #41](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/41), [Rating summary #42](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/42), [Moderate reviews #43](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/43)
+- [NYC Active Project Definition Document](https://docs.google.com/document/d/1BfHBYla-dU-amxt7BIrivknS1vZK7fEeEvyuJq8Ab9w/edit)
+- [Brightspace 4.5 Design Document assignment](https://brightspace.nyu.edu/d2l/le/lessons/625956/topics/13588785)
+- [Professor's linked High Level Design example](https://github.com/gcivil-nyu-org/nycCivilServiceJobs/wiki/High-Level-Design)
 
 ## Epic 7 Administer Parks and Moderate the Community
 
