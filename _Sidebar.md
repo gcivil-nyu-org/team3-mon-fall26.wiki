@@ -5,7 +5,7 @@
 * **[High Level Context](Context-Analysis-and-Product-Backlog)**
 
 ### 🏗️ System Architecture
-* **[High Level Design](High-Level-Design)**
+* **[High Level Design](System-Architecture-and-Design)**
 * **[Epic Architectures](Epic-Architectures)**
 * **[Epic Architecture Template](Epic-Architecture-Template)**
 
