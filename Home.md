@@ -6,7 +6,11 @@ This wiki acts as our team's Single Source of Truth for product requirements, sy
 
 * **[Context Analysis & Product Backlog](Context-Analysis-and-Product-Backlog)**
   * *Context Diagrams, Target Personas, Epics, and Sprint User Stories.*
-* **[System Architecture & Design](System-Architecture-and-Design)**
-  * *Overall system design, deployment, and sequence diagrams.*
+* **[High Level Design](High-Level-Design)**
+  * *System deployment architecture and Sprint 3 Epic design (Sequence Diagrams).*
+* **[Technical Specifications & Drafts](Epic-Architectures)**
+  * *Forward-looking architecture drafts for future Epics.*
+* **[Architecture Template](Epic-Architecture-Template)**
+  * *Standardized Markdown template for drafting new Epic designs.*
 * **[Developer Setup & Git Workflow](Developer-Setup-and-Git-Workflow)**
-  * *Local environment configuration and Git branching rules.*
+  * *Local environment configuration (Django/Python) and Git branching rules.*
