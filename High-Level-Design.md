@@ -1,5 +1,3 @@
-# High Level Design
-
 In accordance with Agile methodology, we avoid Big Design Up Front (BDUF). Our formal High-Level Design (HLD) and UML modeling for this sprint are strictly focused on our core, central feature: **Epic 3 (Create and Manage Recreational Events).** 
 
 ---
