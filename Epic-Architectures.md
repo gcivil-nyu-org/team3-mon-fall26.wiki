@@ -5,8 +5,42 @@
 ## Epic 1: Register and Manage an Account
 *Architecture description pending Sprint grooming.*
 
+---
+
 ## Epic 2: Discover Parks and Facilities
-*Architecture description pending Sprint grooming.*
+
+### Purpose and scope
+This epic provides the core spatial directory for the platform, seeded by NYC Parks Open Data. It allows recreational participants to browse an interactive map and list view to find parks and filter by specific athletic amenities (e.g., basketball courts, soccer fields). It establishes the foundational park dataset that all other features (events, reviews) will build upon.
+
+### System components
+The directory interface will include a Map/List toggle view, filter dropdowns for location and amenities, and a dedicated Park Detail template. The map will utilize a frontend mapping library (e.g., Leaflet.js or Mapbox) to render geospatial pins.
+Backend Django views will handle search queries and filtering. The database will include `Park` and `Facility` models, populated via an ingestion script from the NYC Open Data APIs/CSVs. The Django ORM will join these models using the official `GISPROPNUM` identifier to map athletic facilities to their parent parks.
+
+### View interactive map and list
+A recreational participant navigates to the park directory. The server queries the Django ORM for park locations and passes the geospatial data (lat/long derived from Open Data multipolygons) to the frontend. The user can seamlessly toggle between the interactive map view and a paginated list view. Map panning and zooming will dynamically update the visible pins.
+
+### Filter parks by location and amenities
+The user selects filter criteria such as Borough (e.g., "Brooklyn") or specific amenities (e.g., "Basketball = True"). The Django backend receives these query parameters, filters the joined `Park` and `Facility` tables, and returns the matching subset. If no parks match the criteria, the server returns a clean empty state UI explaining that no data is available.
+
+### View park details
+The user clicks on a specific park pin or list item. The Django server routes them to the park's detail page, querying the database for all associated facilities. The UI displays the park's name, verified amenities, surface types (e.g., Asphalt, Turf), and accessibility status sourced directly from the ingested city data.
+
+### Dependencies
+Epic 2 relies strictly on external data from NYC Parks Open Data (specifically the "Parks Properties" and "Athletic Facilities" datasets). It acts as a dependency for Epic 3 (Events), Epic 6 (Reviews), and Epic 7 (Admin Moderation), as those epics require valid park records to function.
+
+### Validation
+Implementation will be checked against stories #16–#21: the map successfully renders coordinates; toggle and filters accurately subset the data; invalid or empty queries return a user-friendly empty state; and park detail pages display correct, joined facility data. Automated tests will verify the Django ORM filtering logic and the data ingestion script.
+
+### For team review
+- **Map Provider:** Decide between Leaflet.js + OpenStreetMap (free/open-source) vs. Mapbox/Google Maps API (requires API keys and potential AWS Secrets management).
+- **Data Ingestion Strategy:** Decide whether we will run a one-time Python seed script to load the CSVs into our Postgres database, or if we will write a scheduled cron job/Celery task to periodically fetch updates from the NYC Open Data API.
+- **Geospatial Database:** Confirm if standard latitude/longitude columns in PostgreSQL are sufficient, or if we need to implement PostGIS for complex spatial queries (like "Find parks within 2 miles").
+
+### References
+- [Epic 2 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/2)
+- Stories: [Interactive Park Map #16](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/16), [Map/List View Toggle #17](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/17), [Filter by Location #18](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/18), [Filter by Amenities #19](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/19), [Empty State Feedback #20](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/20), [Park Detail Page #21](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/21)
+
+---
 
 ## Epic 4: Join and Manage Event Participation
 *Architecture description pending Sprint grooming.*
