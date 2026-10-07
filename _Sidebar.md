@@ -2,10 +2,10 @@
 * **[Home](Home)**
 
 ### 📋 Product & Requirements
-* **[High Level Context](Context-Analysis-&-Product-Backlog)**
+* **[High Level Context](High-Level-Context)**
 
 ### 🏗️ System Architecture
-* **[High Level Design](System-Architecture-and-Design)**
+* **[High Level Design](High-Level-Design)**
 * **[Epic Architectures](Epic-Architectures)**
 * **[Epic Architecture Template](Epic-Architecture-Template)**
 
