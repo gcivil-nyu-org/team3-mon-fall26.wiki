@@ -144,3 +144,4 @@ Implementation will be checked against Epic 7's acceptance criteria: participant
 
 #### References
 - [Epic 7 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/7)
+- Stories: [Admin-Only Access #44](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/44), [Maintain Park Info #45](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/45), [Report Content/Users #46](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/46), [Review Reports #47](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/47), [Moderate Events #48](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/48), [Manage Roles #49](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/49), [Announcements #50](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/50), [Platform Metrics #51](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/51), [Audit Trail #52](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/52)
