@@ -3,6 +3,7 @@
 This document outlines the product scope, target personas, and Agile requirements for the NYC Active platform.
 
 ## 1. High-Level Context Diagram
+*(Insert your drawn context diagram here showing the Personas, the NYC Open Data source, and the 7 Epics)*  
 <img width="700" alt="High Level Context Diagram - Team 3" src="https://github.com/user-attachments/assets/eafbb273-540e-4f5a-adf8-fabe99cef5b4" />
 
 ## 2. User Personas
@@ -111,7 +112,7 @@ To ensure timely delivery of the core platform, the following features have been
 ---
 
 ## 6. Project Resources
-* [Project Definition Document](https://docs.google.com/document/d/1BfHBYla-dU-amxt7BIrivknS1vZK7fEeEvyuJq8Ab9w/edit?usp=sharing)
+* [Project Definition Document]()
 * [Figma Designs](https://www.figma.com/design/1rCSW2Rnvh0Ekj73DpcbAA/NYC-Active?node-id=0-1)
 * [Canva Presentation](https://canva.link/6xh3vlnsb41yfqd)
-* [Daily Scrum Notes](https://docs.google.com/spreadsheets/d/1EWnOF7RVhVBmi0xAE64vevdme6Sshxwj_G8zyDA-rKM/edit?usp=sharing)
+* [Daily Scrum Notes]()
