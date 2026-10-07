@@ -66,18 +66,37 @@ This epic lets recreational participants evaluate parks through community review
 
 #### System components
 The park detail page will display its review list and rating summary, a review form for authenticated users, and edit and delete controls for review owners. Administrative removal will use the moderation tools described in Epic 7.
-Backend components will load park-specific reviews, validate submissions, check ownership and administrative permissions, and calculate the rating summary. A shared `Review` record will contain the park, author, review text, rating, timestamps, and removal status.
+Backend components will load park-specific reviews, validate submissions, check ownership and administrative permissions, and calculate the rating summary. A shared Review record will contain the park, author, review text, rating, timestamps, and removal status if the team adopts the proposed retention policy.
+
+#### View park reviews and ratings
+Opening a park detail page will load valid, visible reviews linked to that park's identifier. The page will show each review's text and rating, including any amenity feedback. Reviews belonging to other parks will be excluded. The rating summary will use the same eligible review set.
 
 #### Submit a park review
-An authenticated participant will submit review text and a rating from 1 to 5 for the selected park. The server will verify the account, confirm that the park exists, and validate the required text and rating range before saving the review. Unauthenticated requests or out-of-range ratings will be rejected.
+An authenticated participant will submit review text and a rating from 1 to 5 for the selected park. The server will verify the account, confirm that the park exists, and validate the required text and rating range before saving the review.
+
+#### Edit and delete an owned review
+A review owner will be able to edit its text or rating, or delete the review. The server will verify ownership using the authenticated account and stored author before changing the record.
 
 #### Update the park rating summary
-The server will calculate the displayed summary from the park's current valid, visible reviews. Removed reviews will not contribute to the summary. When the last valid review is removed, the page will return to the unrated state rather than retaining the previous rating.
+The server will calculate the displayed summary from the park's current valid, visible reviews. Removed reviews will not contribute to the summary. When the last valid review is removed, the page will return to the unrated state.
+
+#### Moderate park reviews
+An authenticated administrator will be able to remove an inappropriate review through Epic 7's moderation interface. The server will check the administrator's role before applying the removal.
+
+#### Dependencies
+Epic 6 depends on Epic 1 for authenticated accounts and permissions, Epic 2 for park records and the park detail page, and Epic 7 for administrative moderation, reports, and audit history. These workflows will share account, park, and review records.
+
+#### Validation
+Implementation will be checked against stories #39–#43: reviews stay scoped to the selected park; valid submissions appear; invalid or unauthenticated submissions create no record; owners can edit and delete their reviews; unauthorized changes leave records unchanged; and administrator removal updates both the list and summary. Tests will cover summary refresh after each change and the empty state when no valid reviews remain. Relevant tests will pass before code review is completed.
 
 #### For team review
 - **Review limit:** Decide whether a participant can have one review per park or multiple reviews.
-- **Rating summary:** The proposed display is the arithmetic mean of eligible ratings plus the review count.
+- **Rating summary:** The proposed display is the arithmetic mean of eligible ratings plus the review count. Agree on rounding and display precision.
 - **Review removal:** Align owner deletion and administrator removal with Epic 7's proposed hidden or removed status.
+
+#### References
+- [Epic 6 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/6)
+- Stories: [View reviews #39](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/39), [Submit review #40](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/40), [Edit and delete #41](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/41), [Rating summary #42](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/42), [Moderate reviews #43](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/43)
 
 ---
 
@@ -87,18 +106,35 @@ The server will calculate the displayed summary from the park's current valid, v
 This epic gives NYC Active administrators the tools to maintain accurate park information, review reports, moderate inappropriate content, and manage abusive accounts. Participants and event organizers can report concerns, while administrators decide how to address them.
 
 #### System components
-The interface will include a report form for users and an administration area for authorized administrators. A dedicated moderation view will bring reported content, report details, and resolution actions together. Authentication and permission checks will control access to both interfaces. Every administrative request will be checked on the server.
+The interface will include a report form for users and an administration area for authorized administrators. Backend components will validate requests, check permissions, and coordinate changes. Data models will read and update the application database.
+
+#### Maintain parks and facilities
+An administrator will open the park management interface, select an existing park or facility, and submit corrections. Administrators will also be able to add facilities or amenities missing from the imported NYC Parks data.
 
 #### Submit and review reports
-An authenticated participant or organizer will be able to report an event, discussion comment, park review, or user account. A `Report` record will contain the reporter, the target type and identifier, the reason, submission time, status, and resolution details. 
+An authenticated participant or organizer will be able to report an event, discussion comment, park review, or user account. A Report record will contain the reporter, the target type and identifier, the reason, submission time, status, and resolution details.
 
 #### Moderate events, comments, and reviews
-An administrator reviewing a report will be able to correct a reported event description or remove inappropriate events, comments, and reviews from public view. Removed content will be excluded from public listings, direct detail views, and review-rating calculations. A removed event will no longer accept new RSVPs. 
+An administrator reviewing a report will be able to correct a reported event description or remove inappropriate events, comments, and reviews from public view. Removed content will be excluded from public listings, direct detail views, and review-rating calculations.
 
 #### Manage user accounts
-Administrators will be able to inspect accounts and change authorized roles or active status. Suspending an account will prevent login and authenticated actions, including requests from an existing session.
+Administrators will be able to inspect accounts and change authorized roles or active status. Suspending an account will prevent login and authenticated actions.
+
+#### Announcements, metrics and audit history
+Administrators will be able to create administrative announcements. An administrative summary will display platform metrics. An AuditEntry record will capture the administrator, action, affected record, timestamp, and reason for each successful administrative change.
+
+#### Dependencies
+Epic 7 depends on Epic 1 for authentication and account records, Epic 2 for park and facility data, Epic 3 for events, Epic 4 for participation restrictions, Epic 5 for discussion comments, and Epic 6 for reviews and ratings. It will reuse their records rather than create separate copies.
+
+#### Validation
+Implementation will be checked against Epic 7's acceptance criteria: participants and organizers cannot perform administrative actions; invalid park updates do not overwrite valid data; reports reach the moderation queue; moderation decisions update public content and report status; suspended accounts cannot perform authenticated actions; and successful administrative changes appear in audit history.
 
 #### For team review
-- **Content removal:** The proposed approach is to mark content as hidden or removed rather than immediately erase it (Soft Delete).
-- **Account removal:** Confirm how permanent removal should affect events, comments, reviews, and RSVP records owned by the user.
-- **Platform metrics:** Proposed starting metrics are counts of active accounts, upcoming visible events, and unresolved reports.
+- **Content removal:** The proposed approach is to mark content as hidden or removed rather than immediately erase it. 
+- **Account removal:** Confirm how permanent removal should affect events, comments, reviews, and RSVP records.
+- **Announcement placement:** Decide where administrative announcements should appear.
+- **Platform metrics:** Confirm the final metrics and their definitions.
+- **Shared components:** Align the Report, Announcement, and AuditEntry record names with the team's shared design.
+
+#### References
+- [Epic 7 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/7)
