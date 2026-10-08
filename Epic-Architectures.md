@@ -1,5 +1,3 @@
-# Epic Architectures (Technical Specifications)
-
 *The following sections are preliminary, forward-looking architectural drafts for future sprints. They serve as our Design Backlog for early team review, avoiding BDUF on our main architecture page.*
 
 ## Epic 1: Register and Manage an Account
