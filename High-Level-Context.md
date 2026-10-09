@@ -3,7 +3,6 @@
 This document outlines the product scope, target personas, and Agile requirements for the NYC Active platform.
 
 ## 1. High-Level Context Diagram
-*(Insert your drawn context diagram here showing the Personas, the NYC Open Data source, and the 7 Epics)*  
 <img width="700" alt="High Level Context Diagram - Team 3" src="https://github.com/user-attachments/assets/eafbb273-540e-4f5a-adf8-fabe99cef5b4" />
 
 ## 2. User Personas
