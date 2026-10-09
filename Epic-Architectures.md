@@ -41,10 +41,86 @@ Implementation will be checked against stories #16–#21: the map successfully r
 ---
 
 ## Epic 4: Join and Manage Event Participation
-*Architecture description pending Sprint grooming.*
+
+### Purpose and scope
+This epic enables users to discover upcoming public events and authenticated participants to join or cancel their attendance. Organizers and participants can view attendee rosters; organizers and authorized administrators can remove participants. Participation respects Epic 3's capacity and cancellation settings. Waitlists and automatic promotion are outside the MVP.
+
+### System components
+The interface will include an upcoming-event feed, event details, Join and Cancel RSVP controls, capacity indicators, and an attendee roster. Removal controls will be available only to the event organizer or an authorized administrator.
+Django views will query shared `Event` and account records. A proposed `RSVP` model will link an event and participant and record active attendance. Database constraints will prevent duplicate active RSVPs for the same event and user. Rosters, remaining capacity, and Epic 3's capacity-update checks will use the same active RSVP set. The server will enforce permissions for every change regardless of the controls displayed in the interface.
+
+### Browse upcoming events
+An unauthenticated or authenticated user will open the discovery feed and select an event. The server will load upcoming public events and display activity, schedule, location, description, and availability. Past events will be excluded from the default feed. Events without a participant limit will not display a fixed number of remaining places. The feed and detail view will reuse Epic 3's event records and listing components.
+
+### Join an event and enforce capacity
+An authenticated participant will submit a Join request. The server will check event existence, cancellation status, duplicate attendance, and available capacity before saving an RSVP. The proposed implementation will serialize participation changes for the same event within a database transaction and recheck the active RSVP count before committing. Epic 3's capacity updates and event cancellation must coordinate with the same event-level protection. If two users request the last place, only one will succeed.
+Successful joining will update the roster, capacity, and button to an Attending state. Full events will display Full and disable joining. Duplicate, full, cancelled, or unauthorized requests will produce actionable errors without changing attendance. Backend checks will apply even when a request bypasses the interface.
+
+### Cancel an owned RSVP
+A participant will select Cancel RSVP and confirm. The server will verify ownership and remove the RSVP or mark it inactive according to the agreed retention policy. The roster and active count will update together. A full event will reopen when a place becomes available, provided it is still open for joining. Failed database operations will roll back without partial changes. If the client loses the response, it will reload the server state before confirming the outcome, since a missing response does not prove that cancellation failed.
+
+### View the roster and remove a participant
+The organizer and authenticated participants will be able to view confirmed attendees. After a removal confirmation, the server will verify event ownership or administrator permissions before removing or deactivating the selected RSVP through the protected participation workflow. Available capacity will be recalculated from active RSVPs. Unauthorized removal requests will return 403 Forbidden; failed operations will preserve the roster and capacity.
+
+### Dependencies
+Epic 4 depends on Epic 1 for authenticated accounts, Epic 3 for events, ownership, capacity, and cancellation, and Epic 2 for park information associated with events. Epic 7 supplies administrator permissions and account restrictions. Epic 5 will reuse active RSVP records to determine posting eligibility. These epics will share event and attendance records.
+
+### Validation
+Implementation will be checked against stories #29–#33: upcoming events show the required details; past events are excluded; valid joins persist; duplicate, full, cancelled, and unauthenticated attempts leave attendance unchanged; concurrent requests cannot exceed capacity; self-cancellation releases a place; and participant removal is restricted to the organizer or an authorized administrator. Tests will cover transaction rollback, capacity reopening, and consistency between roster entries and remaining capacity. Concurrency checks will run against the selected production database. Relevant tests will pass and code will be reviewed before stories are marked done.
+
+### For team review
+- **Shared discovery scope:** Clarify the overlap between Epic 3 story #23 and Epic 4 story #29 and reuse one feed and detail view.
+- **RSVP retention:** Decide whether cancellation and removal delete the RSVP or mark it inactive. Align duplicate prevention and rejoining with that choice.
+- **Database concurrency:** Confirm the production database and transaction or locking approach shared by joins, removals, capacity updates, and cancellation. Local SQLite checks must not substitute for production concurrency checks.
+- **Roster visibility:** Confirm whether all authenticated participants or only attendees can view the roster, and which profile fields it displays.
+- **Closed participation:** Agree on joining past events and whether a participant removed by an organizer may rejoin, coordinating with Epic 3 and Epic 7.
+
+### References
+- [Epic 4 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/4)
+- Stories: [Browse upcoming events #29](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/29), [RSVP and join #30](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/30), [Capacity and concurrent joins #31](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/31), [Cancel personal RSVP #32](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/32), [Roster and removal #33](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/33)
+
+---
 
 ## Epic 5: Coordinate Through Event Discussions
-*Architecture description pending Sprint grooming.*
+
+### Purpose and scope
+This epic provides event-specific text discussions for attendees and organizers to coordinate logistics. It supports reading and posting messages, organizer announcements, author editing and deletion, and administrator moderation. Direct messaging, external chat integrations, and notification delivery are outside this epic. Visibility for non-attendees remains a team decision.
+
+### System components
+The event detail page will include a chronological thread, an empty-state prompt, a message form, and author-specific edit and delete controls. Organizers will have a Post as Announcement option; authorized administrators will have moderation controls.
+Django views will load and change messages scoped to the shared `Event` record. A proposed `DiscussionMessage` model will contain event, author, text, creation and update timestamps, and an announcement flag. The server will check authentication, attendance or organizer status for posting, author ownership for editing, and administrator permissions for moderation. Epic 4's RSVP records will supply attendance status. Content will be rendered as escaped text, and form submissions will use Django's CSRF protection.
+
+### View an event discussion
+An authorized user will open an event's discussion section. The server will retrieve only messages belonging to that event and show author, timestamp, and content in chronological order. Announcements will carry an Organizer Announcement badge. An empty thread will invite participants to start the conversation. The agreed visibility rules will also apply to direct message-fetch requests.
+
+### Post a discussion message
+An authenticated attendee or the event organizer will submit text. The server will verify the event and posting permission, reject empty or whitespace-only content, and associate the saved message with the authenticated author and selected event. After saving, the thread will update to display the message. Unauthenticated direct API requests will return 401 Unauthorized; users without posting permission will be rejected. Invalid or failed writes will create no partial message. Displaying a newly submitted message does not require real-time chat infrastructure.
+
+### Post an organizer announcement
+The organizer will compose a message and select Post as Announcement. The server will verify ownership of that specific event before saving the announcement flag. The message will appear in the correct thread with a distinct badge. Other participants will not see the control, and direct requests setting the flag without organizer permission will return 403 Forbidden. Announcements will remain chronological unless the team agrees to additional pinning behavior.
+
+### Edit and delete an owned message
+An author will select Edit, submit updated text, and save. The server will verify ownership and event association and apply the same nonblank validation as creation. Successful updates will persist and show an Edited indicator. Authors may also select Delete and confirm; the server will verify ownership before removing the message from the thread. Other users' edit or delete requests will return 403 Forbidden. Failed changes will leave the stored message unchanged.
+
+### Moderate discussion content
+An authorized administrator will be able to remove inappropriate messages. The server will verify the administrator role, apply the agreed deletion policy, and record the action through Epic 7's audit history. Organizers do not gain moderation rights over other authors' messages. Administrative removal does not grant permission to rewrite another author's text. Story #38 currently requires deletion from both database and thread; an alternative retention policy must be agreed and reflected in that acceptance criterion.
+
+### Dependencies
+Epic 5 depends on Epic 1 for accounts and authentication, Epic 3 for event identity and organizer ownership, and Epic 4 for attendance. Epic 7 provides administrator permissions, account restrictions, reporting, and moderation audit history. These features will share account, event, participation, and discussion records.
+
+### Validation
+Implementation will be checked against stories #34–#38: threads stay scoped to their event; messages show author, timestamp, and content; empty threads show a prompt; valid attendee or organizer messages persist; blank and unauthorized submissions are rejected; only the organizer can post announcements; edits show an Edited indicator; deletions persist across refreshes; and administrator removal is restricted and audited. Tests will cover direct-request permissions, escaped text rendering, and unchanged records after failed writes. Relevant tests will pass and code will be reviewed before stories are marked done.
+
+### For team review
+- **Discussion visibility:** Epic #5 leaves non-attendee access unresolved, while story #34 refers broadly to authenticated participants. Confirm who can read; posting remains restricted to attendees and the organizer under #35.
+- **Former attendees and closed events:** Decide whether former attendees can still read or manage their messages and whether past or cancelled event threads become read-only. Coordinate with Epic 3 and Epic 4.
+- **Deletion and moderation:** Reconcile #38's database deletion requirement with Epic 7's proposed hidden or removed status, including what the audit entry retains.
+- **Announcement priority:** Story #36 requires a badge and #34 requires chronological order. Confirm whether the badge suffices or a separate pinned area is needed.
+- **Message limits:** Agree on maximum text length and pagination and reflect these decisions in validation criteria.
+
+### References
+- [Epic 5 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/5)
+- Stories: [View thread #34](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/34), [Post message #35](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/35), [Announcements #36](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/36), [Edit and delete #37](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/37), [Moderation #38](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/38)
 
 ---
 
