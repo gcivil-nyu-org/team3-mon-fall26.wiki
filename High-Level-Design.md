@@ -1,12 +1,18 @@
+# High-Level Design
+
 In accordance with Agile methodology, we avoid Big Design Up Front (BDUF). Our formal High-Level Design (HLD) and UML modeling for this sprint are strictly focused on our core, central feature: **Epic 3 (Create and Manage Recreational Events).** 
+
+**UML Rationale:** We chose to use standard UML Sequence and Deployment diagrams because they provide a rigorous, universally understood blueprint for our engineers. While our Context Diagram uses business-facing graphics, these UML diagrams specifically utilize strict notation to explicitly map out our Django Model-View-Template (MVT) architecture, API database queries, and AWS hosting environments prior to coding. This minimizes architectural rework during development.
 
 ---
 
 ## 1. System Deployment Architecture
 This diagram outlines the physical tech stack and data flow for the NYC Active platform.
 
-*(Insert your Deployment Diagram image here: showing User Phone -> AWS Cloud -> Django Web Server -> PostgreSQL/MySQL DB & NYC Parks Open Data API)*  
+*(Insert your Deployment Diagram image here)*  
 `![Deployment Diagram](link-to-your-image.png)`
+
+> **Maintainability Note:** To adhere to the Single Source of Truth (SSOT) principle, the PlantUML source code for this diagram is maintained as Docs-as-Code in our main repository: [`docs/deployment.puml`](https://github.com/gcivil-nyu-org/team3-mon-fall26/blob/main/docs/deployment.puml).
 
 **Tech Stack Overview:**
 * **Frontend/Backend Framework:** Python / Django 
@@ -23,6 +29,8 @@ This sequence diagram illustrates the chronological data flow and authorization 
 
 *(Insert your UML Sequence Diagram image here)*  
 `![Epic 3 Sequence Diagram](link-to-your-image.png)`
+
+> **Maintainability Note:** To adhere to the Single Source of Truth (SSOT) principle, the PlantUML source code for this diagram is maintained as Docs-as-Code in our main repository: [`docs/epic3-sequence.puml`](https://github.com/gcivil-nyu-org/team3-mon-fall26/blob/main/docs/epic3-sequence.puml).
 
 ### Purpose and scope
 This epic enables authenticated organizers to generate public meetups tied to specific NYC park locations. It encompasses the entire lifecycle of an event including setting details, setting capacity limits, updating times, and canceling. 
