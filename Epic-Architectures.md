@@ -8,13 +8,13 @@ This epic establishes the foundational user identity and profile system for NYC 
 ### System components
 The interface will provide dedicated screens for registration, login, profile view, and profile editing, protected by standard CSRF tokens. Backend Django views will coordinate form validation and session management using Django's authentication framework. A proposed UserProfile model will maintain a one-to-one relationship with the core user model, storing athletic tags, skill level, and borough location. The server will enforce that users can view and edit only their own profile details, returning permission errors on unauthorized modification attempts. Database transactions will guarantee that user credentials and corresponding profile records are created atomically.
 
-### Register an Account
+### Register an account
 A prospective user navigates to the registration screen, enters required credentials (such as email, username, and password), and submits the registration form. The Django server validates the input against password security standards and checks for existing duplicate accounts. Upon successful validation, the server atomically provisions the user credentials alongside an associated profile record within a database transaction and initializes an authenticated session. If validation fails due to duplicate credentials or password policy violations, the server rejects the request, leaves the database unchanged with no partial account created, and redisplays the form with actionable validation errors.
 
-### Authenticate and End a Session
+### Authenticate and end a session
 A user opens the login screen and submits their credentials. The server verifies the credentials against stored secure password hashes. Upon success, the server creates a new session, sets the authentication cookie, and redirects the user to their destination. If the credentials are invalid, the server rejects access, logs no session, and displays a generic error message that avoids revealing whether the username or password was incorrect. When an authenticated user selects logout, the server terminates the session, invalidates the session cookie, and routes the user back to the public view.
 
-### View and Update a Profile
+### View and update a profile
 An authenticated user navigates to their profile screen to review their personal details and athletic preferences. The server retrieves and displays their primary home borough, skill level, and preferred sports. To update these details, the user opens the profile editing interface, modifies the athletic tags or borough, and submits the changes. The server verifies that the authenticated user owns the targeted profile and validates the submitted fields before persisting the updates. If another user attempts to update a profile they do not own via direct request, the server returns 403 Forbidden. Invalid inputs result in actionable validation feedback, preserving previously saved profile data without partial updates.
 
 ### Dependencies
