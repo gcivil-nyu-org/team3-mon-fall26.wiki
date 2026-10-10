@@ -1,7 +1,32 @@
 *The following sections are preliminary, forward-looking architectural drafts for future sprints. They serve as our Design Backlog for early team review, avoiding BDUF on our main architecture page.*
 
 ## Epic 1: Register and Manage an Account
-*Architecture description pending Sprint grooming.*
+
+### Purpose and scope
+This epic establishes the foundational user identity and profile system for NYC Active. It allows prospective recreational participants and organizers to securely register accounts, authenticate sessions through login and logout, and maintain a profile featuring athletic context (favorite sports, competitive vs. casual skill level, and primary home borough). Any authenticated user is granted the capability to organize events or RSVP without a separate organizer onboarding workflow. Administrative privilege assignment and account suspension are explicitly outside the scope of this epic and belong to Epic 7 (Administer Parks and Moderate the Community).
+
+### System components
+The interface will provide dedicated screens for registration, login, profile view, and profile editing, protected by standard CSRF tokens. Backend Django views will coordinate form validation and session management using Django's authentication framework. A proposed UserProfile model will maintain a one-to-one relationship with the core user model, storing athletic tags, skill level, and borough location. The server will enforce that users can view and edit only their own profile details, returning permission errors on unauthorized modification attempts. Database transactions will guarantee that user credentials and corresponding profile records are created atomically.
+
+### Register an Account
+A prospective user navigates to the registration screen, enters required credentials (such as email, username, and password), and submits the registration form. The Django server validates the input against password security standards and checks for existing duplicate accounts. Upon successful validation, the server atomically provisions the user credentials alongside an associated profile record within a database transaction and initializes an authenticated session. If validation fails due to duplicate credentials or password policy violations, the server rejects the request, leaves the database unchanged with no partial account created, and redisplays the form with actionable validation errors.
+
+### Authenticate and End a Session
+A user opens the login screen and submits their credentials. The server verifies the credentials against stored secure password hashes. Upon success, the server creates a new session, sets the authentication cookie, and redirects the user to their destination. If the credentials are invalid, the server rejects access, logs no session, and displays a generic error message that avoids revealing whether the username or password was incorrect. When an authenticated user selects logout, the server terminates the session, invalidates the session cookie, and routes the user back to the public view.
+
+### View and Update a Profile
+An authenticated user navigates to their profile screen to review their personal details and athletic preferences. The server retrieves and displays their primary home borough, skill level, and preferred sports. To update these details, the user opens the profile editing interface, modifies the athletic tags or borough, and submits the changes. The server verifies that the authenticated user owns the targeted profile and validates the submitted fields before persisting the updates. If another user attempts to update a profile they do not own via direct request, the server returns 403 Forbidden. Invalid inputs result in actionable validation feedback, preserving previously saved profile data without partial updates.
+
+### Dependencies
+Epic 1 serves as the foundational authentication and identity provider for the entire platform. It supplies authenticated user identity to Epic 3 (Events) for event creation and ownership, Epic 4 (Event Participation) for RSVPs and roster management, Epic 5 (Discussions) for posting permissions, and Epic 6 (Reviews) for submitting park evaluations. It coordinates with Epic 7 (Administer Parks and Moderate the Community), which provides administrative role assignment, moderation overrides, and account suspension enforcement on Epic 1 user accounts.
+
+### Validation
+Implementation will be checked against stories #8–#15: valid registrations create complete user and profile records; invalid registration attempts produce actionable errors without creating orphaned records; correct credentials log users in; invalid credentials show a generic error without granting access; logout terminates the active session; users can successfully view and update their profile preferences; and unauthorized profile modification requests return 403 Forbidden. Automated tests will verify form validation logic, atomic creation rollback, session lifecycle, and ownership authorization checks.
+
+### References
+- [Epic 1 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/1)
+- [Epic 2 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/2)
+- Stories: [User Registration #8](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/8), [Registration Validation Errors #9](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/9), [User Login #10](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/10), [Invalid Login Error Handling #11](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/11), [User Logout #12](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/12), [View User Profile #13](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/13), [Edit User Profile #14](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/14), [Profile Edit Authorization #15](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/15)
 
 ---
 
