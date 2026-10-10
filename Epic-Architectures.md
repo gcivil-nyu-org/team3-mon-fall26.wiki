@@ -25,7 +25,6 @@ Implementation will be checked against stories #8–#15: valid registrations cre
 
 ### References
 - [Epic 1 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/1)
-- [Epic 2 requirements](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/2)
 - Stories: [User Registration #8](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/8), [Registration Validation Errors #9](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/9), [User Login #10](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/10), [Invalid Login Error Handling #11](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/11), [User Logout #12](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/12), [View User Profile #13](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/13), [Edit User Profile #14](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/14), [Profile Edit Authorization #15](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/15)
 
 ---
