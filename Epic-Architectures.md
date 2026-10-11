@@ -35,7 +35,7 @@ Implementation will be checked against stories #8–#15: valid registrations cre
 This epic provides the core spatial directory for the platform, seeded by NYC Parks Open Data. It allows recreational participants to browse an interactive map and list view to find parks and filter by specific athletic amenities (e.g., basketball courts, soccer fields). It establishes the foundational park dataset that all other features (events, reviews) will build upon.
 
 ### System components
-The directory interface will include a Map/List toggle view, filter dropdowns for location and amenities, and a dedicated Park Detail template. The map will utilize a frontend mapping library (e.g., Leaflet.js or Mapbox) to render geospatial pins.
+The directory interface will include a Map/List toggle view, filters for borough and amenities, and a dedicated Park Detail template. The map will utilize a frontend mapping library (e.g., Leaflet.js or Mapbox) to render geospatial pins.
 Backend Django views will handle search queries and filtering. The database will include `Park` and `Facility` models, populated via an ingestion script from the NYC Open Data APIs/CSVs. The Django ORM will join these models using the official `GISPROPNUM` identifier to map athletic facilities to their parent parks.
 
 ### View interactive map and list
