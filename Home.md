@@ -4,7 +4,7 @@ This wiki acts as our team's Single Source of Truth for product requirements, sy
 
 ## Content Directory
 
-* **[Context Analysis & Product Backlog](Context-Analysis-and-Product-Backlog)**
+* **[Context Analysis & Product Backlog](https://github.com/gcivil-nyu-org/team3-mon-fall26/wiki/High-Level-Context)**
   * *Context Diagrams, Target Personas, Epics, and Sprint User Stories.*
 * **[High Level Design](High-Level-Design)**
   * *System deployment architecture and Sprint 3 Epic design (Sequence Diagrams).*
