@@ -9,7 +9,7 @@ In accordance with Agile methodology, we avoid Big Design Up Front (BDUF). Our f
 ## 1. System Deployment Architecture
 This diagram outlines the physical tech stack and data flow for the NYC Active platform.
 
-<img width="661" alt="CE-GY 6063_sprint 3_deployment diagram" src="https://github.com/user-attachments/assets/220e31db-14bb-4716-bf32-4f1b1a9dea7e" />
+<img width="2720" height="2856" alt="aws_django_deployment_diagram" src="https://github.com/user-attachments/assets/39739ae3-c7e5-4414-87c0-bee0c5a4bd5a" />
 
 > **Maintainability Note:** To adhere to the Single Source of Truth (SSOT) principle, the PlantUML source code for this diagram is maintained as Docs-as-Code in our main repository: [`docs/deployment.puml`](https://github.com/gcivil-nyu-org/team3-mon-fall26/blob/main/docs/deployment.puml).
 
