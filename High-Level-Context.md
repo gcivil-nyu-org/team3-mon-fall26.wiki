@@ -37,7 +37,7 @@ The Minimum Viable Product focuses on delivering a reliable, end-to-end loop for
   * **[US-1.6] [View Public User Profile — #13](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/13):** As a recreational participant, I want to view another member's public profile page so that I can see their bio, home borough, sports tags, and skill level before playing with them.
   * **[US-1.7] [Edit User Profile — #14](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/14):** As a registered user, I want to edit my bio, home borough, sports tags, and skill level so that my profile accurately reflects my athletic preferences.
   * **[US-1.8] [Profile Edit Access Control — #15](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/15):** As a registered user, I want view-level authorization controls so that only I can modify my profile settings and other users cannot alter my account.
-  * **[US-1.9] [First-Time Profile Setup — #57](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/57):** As a newly registered user, I want to be guided to set up my profile immediately after account creation so that my sports preferences are configured before exploring games.
+  * **[US-1.9] [First-Time Profile Setup — #69](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/69):** As a newly registered user, I want to be guided to set up my profile immediately after account creation so that my sports preferences are configured before exploring games.
 
 ---
 
@@ -50,7 +50,7 @@ The Minimum Viable Product focuses on delivering a reliable, end-to-end loop for
   * **[US-2.4] [Filter Parks by Amenity Lookahead Dropdown — #19](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/19):** As a recreational participant, I want to search and select multiple facility types via an amenity lookahead dropdown using strict AND logic so that I only see parks equipped with every facility I need.
   * **[US-2.5] [Empty State Feedback — #20](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/20):** As a recreational participant, I want clear feedback when no parks match my filters or data is unavailable so that I understand why the directory is empty.
   * **[US-2.6] [Park Detail Page — #21](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/21):** As a recreational participant, I want to view a park's complete detail page displaying verified amenities, operating information, and a direct "Organize a Game Here" action.
-  * **[US-2.7] [Search Parks by Name and Address Keyword — #53](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/53):** As a recreational participant, I want a general search bar to search parks natively by park name, street address, or cross-streets alongside my active dropdown filters so that I can locate specific parks immediately.
+  * **[US-2.7] [Search Parks by Name and Address Keyword — #70](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/70):** As a recreational participant, I want a general search bar to search parks natively by park name, street address, or cross-streets alongside my active dropdown filters so that I can locate specific parks immediately.
 
 ---
 
