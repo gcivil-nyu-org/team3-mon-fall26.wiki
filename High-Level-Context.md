@@ -38,6 +38,8 @@ The Minimum Viable Product delivers a reliable, end-to-end loop for discovering 
   * **[US-1.7] [Edit User Profile — #14](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/14):** As a registered user, I want to edit my bio, home borough, sports tags, skill level, and photo so that my profile accurately reflects my athletic preferences.
   * **[US-1.8] [Profile Edit Access Control — #15](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/15):** As a registered user, I want view-level authorization controls so that only I can modify my profile settings and other users cannot alter my account.
   * **[US-1.9] [First-Time Profile Setup — #69](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/69):** As a newly registered user, I want to be guided to set up my profile immediately after account creation so that my sports preferences are configured before exploring games.
+  * **[US-1.10] [Unified Profile with View/Edit Toggle — #NN](…/issues/NN):** As a registered user, I want one Profile page with a View / Edit toggle so that seeing and changing my profile are always one click apart.
+
 
 ---
 
