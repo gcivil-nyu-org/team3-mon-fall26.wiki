@@ -142,5 +142,3 @@ To ensure timely delivery of the core platform, the following features have been
 * [Canva Presentation](https://canva.link/6xh3vlnsb41yfqd)
 * [Daily Scrum Notes]()
 ````
-
-> In the wiki, replace the five placeholders `#US28`, `#US29`, `#US38`, `#US39`, `#US310` (both in the link text and the URL) with the real issue numbers once we create those issues.
