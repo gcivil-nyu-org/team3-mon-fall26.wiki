@@ -8,6 +8,7 @@
 
 ### Prerequisites
 * **Python 3.12** (`python --version` or `python3.12 --version`)
+* **Node 22** (`node --version`), used only to run the map and filter JavaScript tests. No npm packages are needed.
 * **Git** (`git --version`)
 * A **personal fork** of [`gcivil-nyu-org/team3-mon-fall26`](https://github.com/gcivil-nyu-org/team3-mon-fall26) under your GitHub account (remember to **uncheck** *"Copy the `main` branch only"* when creating your fork).
 
@@ -47,14 +48,14 @@ upstream  https://github.com/gcivil-nyu-org/team3-mon-fall26.git (push)
 
 ### Step 2: Virtual Environment (`venv`) & Dependencies
 
-Always use an isolated virtual environment (`.venv`) so packages do not conflict with your system Python.
+Always use an isolated virtual environment (`.venv`) so packages do not conflict with your system Python. `requirements-dev.txt` adds the tools CI uses: Black, flake8, coverage and Coveralls.
 
 **macOS / Linux:**
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -r requirements-dev.txt
 ```
 
 **Windows (PowerShell):**
@@ -62,9 +63,11 @@ python -m pip install -r requirements.txt
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -r requirements-dev.txt
 ```
 *(Note for Windows: If PowerShell blocks script execution, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.)*
+
+*(Already set up? Activate your `.venv` and run `python -m pip install -r requirements-dev.txt` once.)*
 
 ---
 
@@ -114,22 +117,33 @@ If port `8000` is occupied by a previous terminal session or another service:
 
 ### Step 5: Running Local Checks & Test Suites
 
-Before pushing any branch, run the same checks that GitHub Actions runs in CI:
+Before pushing any branch, run the same checks that Travis CI runs. **A PR fails CI if Black or flake8 finds a problem, or if coverage drops below 85%.**
 
 ```bash
-# 1. Verify package dependencies and Django system checks
+# 1. Format the code, then check for lint errors
+black .
+flake8 .
+
+# 2. Verify package dependencies and Django system checks
 python -m pip check
 python manage.py check
 
-# 2. Ensure no model changes are missing migrations
+# 3. Ensure no model changes are missing migrations
 python manage.py makemigrations --check --dry-run
 
-# 3. Run Django application tests
-python manage.py test
+# 4. Run the Django and infrastructure tests under coverage
+coverage run manage.py test
+coverage run --append -m unittest discover -s infra -p "test_*.py"
+coverage report --fail-under=85
 
-# 4. Run infrastructure & deployment safeguard unit tests
-python -m unittest discover -s infra -p "test_*.py"
+# 5. Run the map and filter JavaScript tests
+node --test events/js/explore.test.cjs events/js/lookahead-select.test.cjs
 ```
+
+* **`black .`** rewrites your files to fix formatting, so review and stage those changes before committing.
+* **`flake8 .`** only reports problems, so you fix those by hand.
+* **Both use a 120-column limit.** The settings are in `pyproject.toml` and `.flake8`, so you don't need to pass any options.
+* **CI also checks the deployment hook syntax,** so you don't need to run that locally.
 
 ---
 
@@ -175,9 +189,11 @@ git pull upstream develop
 git checkout -b feature/your-task-name
 ```
 
-#### 3. Make changes, run tests, and commit
-Keep commits focused and write clear, imperative commit messages:
+#### 3. Make changes, run checks, and commit
+Run `black .` and `flake8 .` on **every branch** before committing, along with the tests (see [Step 5](#step-5-running-local-checks--test-suites) for the full list). Keep commits focused and write clear, imperative commit messages:
 ```bash
+black .
+flake8 .
 python manage.py test
 git status
 git add <files>
@@ -201,9 +217,10 @@ git push -u origin feature/your-task-name
 
 ### PR Review & Merge SOPs
 
-1. **Automated CI Gate (`Test and deploy develop`):**
-   * Every PR targeting `develop` triggers `.github/workflows/deploy-develop.yml`.
-   * All checks (`pip check`, `manage.py check`, `makemigrations --check`, `manage.py test`, `infra` unit tests, and hook syntax checks) **must be green** before merging.
+1. **Automated CI Gates:** every PR targeting `develop` triggers two pipelines, and **both must be green** before merging.
+   * **Travis CI (`.travis.yml`):** Black, flake8, `pip check`, `manage.py check`, `makemigrations --check`, Django and `infra` tests under coverage (85% minimum), JavaScript tests, and hook syntax checks. Coverage is reported to Coveralls.
+   * **GitHub Actions (`Test and deploy develop`, `.github/workflows/deploy-develop.yml`):** the same checks except Black, flake8 and coverage. This pipeline also handles the deployment after merge.
+   * **If Black or flake8 fails,** update your branch from `upstream/develop`, run `black .` and `flake8 .`, fix anything reported, then commit and push.
 2. **Database Migration Safety:**
    * Because AWS auto-rollback restores the previous code version without reversing schema migrations, ensure any new database migrations are backwards-compatible.
 3. **Peer Review:**
