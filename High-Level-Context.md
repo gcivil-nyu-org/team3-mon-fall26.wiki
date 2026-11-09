@@ -6,17 +6,17 @@ This document outlines the product scope, target personas, and Agile requirement
 <img width="700" alt="High Level Context Diagram - Team 3" src="https://github.com/user-attachments/assets/eafbb273-540e-4f5a-adf8-fabe99cef5b4" />
 
 ## 2. User Personas
-1. **Recreational Participants:** NYC residents, students, or visitors who want to find games and places to play nearby. They explore one map of parks labeled with upcoming events, search parks and events by keyword, filter by borough, zip code, sport, facilities, date, and skill level, check park conditions and ratings, and track the games they're attending.
+1. **Recreational Participants:** NYC residents, students, or visitors who want to find games and places to play nearby. They explore one map of parks labeled with live and upcoming events, search parks and events by keyword, filter by borough, zip code, sport, facilities, date, skill level, and game phase, check park conditions and ratings, and track the games they're attending.
 2. **Event Organizers:** Users who create and manage recreational events. They need to find a suitable park quickly (or start from one), title their events, specify exact in-park meeting spots, configure participant limits, declare whether they are playing, and post pinned updates to attendees.
 3. **Administrators:** Platform staff responsible for data integrity and community safety. They correct NYC Parks data with sync-overwrite protection, review user reports, moderate inappropriate content, and suspend abusive accounts via Django's administrative back-office.
 
 ## 3. Product Scope (Planned MVP)
 The Minimum Viable Product delivers a reliable, end-to-end loop for discovering parks, organizing games, and coordinating with community members through one **Events** hub with a main toggle between **Explore Events** and **Create Event**:
-* **Explore Events (Parks & Events Discovery):** One map of NYC parks (seeded with NYC Parks Open Data) where each pin shows how many upcoming events match the user's search, with muted pins for parks where they could host; a map/list sub-toggle with Events and Parks list tabs; one persistent, shareable filter bar (keyword search across park names, addresses, and event text; borough; zip code and sport lookaheads; facilities; date; skill level); and a park panel with facilities, ratings, matching events, and "Organize an event here".
+* **Explore Events (Parks & Events Discovery):** One map of NYC parks (seeded with NYC Parks Open Data) where each pin shows how many events in the selected phases match the user's search, with muted pins for parks where they could host; a map/list sub-toggle with Events and Parks list tabs; one persistent, shareable filter bar (keyword search across park names, addresses, and event text; borough; zip code and sport lookaheads; facilities; date; skill level; phase); and a park panel with facilities, ratings, live / upcoming / ended counts, matching events, and "Organize an event here".
 * **Accounts & Profiles:** Secure authentication with email sign-in and unique public usernames, athletic profiles (bio, home borough, favorite sports, skill level, photo), public profile pages, and guided first-time profile setup.
-* **Event Creation & Management:** Create, update, and soft-cancel public meetups with titles, a searchable or pre-filled park picker, precise in-park meeting spots, host participation, standard sports, and a locked venue.
-* **Event Participation & Scheduling:** Date ("Today" or custom range) and skill-level filters, concurrency-safe atomic capacity limits, and a **"My Events"** scope (map and list) for attended and hosted games.
-* **In-App Discussions:** One flat, chronological discussion thread per event for logistics, open to pre-join questions, with pinned host announcements.
+* **Event Creation & Management:** Create, update, and soft-cancel public meetups with titles, start and end times, a searchable or pre-filled park picker, precise in-park meeting spots, host participation, standard sports, and a locked venue.
+* **Event Participation & Scheduling:** Upcoming, live and recently ended game phases; date ("Today" or custom range), skill-level and phase filters; concurrency-safe atomic capacity limits; and a **"My Events"** scope (map and list) for attended and hosted games, including history.
+* **In-App Discussions:** One flat, chronological discussion thread per event for logistics, open to pre-join questions until the game ends, with pinned host announcements.
 * **Park Reviews & Ratings:** 1–5 star ratings and condition reviews (one per user per park) with live aggregate ratings on park pages, cards, and panels.
 * **Administration & Safety:** Django admin-powered tools for park data corrections, report triage, event removal, account suspension, banners, metrics, and an audit trail.
 
@@ -44,7 +44,7 @@ The Minimum Viable Product delivers a reliable, end-to-end loop for discovering 
 ---
 
 ### [Epic 2: Explore Parks and Events — #2](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/2)
-* **Summary:** Provides the Events hub and its Explore Events surface, seeded by NYC Parks Open Data. A main toggle switches between Explore Events and Create Event. Explore Events shows parks as clustered map pins labeled with their matching upcoming events (muted pins mark parks where users could host), a map/list sub-toggle with Events and Parks tabs, one persistent filter bar (keyword, borough, zip code, sport, facilities), a park panel for quick decisions, and full park detail pages.
+* **Summary:** Provides the Events hub and its Explore Events surface, seeded by NYC Parks Open Data. A main toggle switches between Explore Events and Create Event. Explore Events shows parks as clustered map pins labeled with their matching events in the selected phases (muted pins mark parks where users could host), a map/list sub-toggle with Events and Parks tabs, one persistent filter bar (keyword, borough, zip code, sport, facilities), a park panel for quick decisions, and full park detail pages.
 * **User Stories:**
   * **[US-2.1] [Explore Events Map — #16](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/16):** As a recreational participant, I want a map of NYC parks where each pin shows how many upcoming events match my search so that I can see where to join an event and where I could host one.
   * **[US-2.2] [Map/List Sub-Toggle, List Tabs, and Persistent Filters — #17](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/17):** As a recreational participant, I want to switch between map and list views, and between Events and Parks tabs, without losing my search or filters so that I can compare results in my preferred format.
@@ -59,7 +59,7 @@ The Minimum Viable Product delivers a reliable, end-to-end loop for discovering 
 ---
 
 ### [Epic 3: Create and Manage Recreational Events — #3](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/3)
-* **Summary:** Enables authenticated organizers to publish and manage public meetups tied to specific NYC parks from the Create Event tab of the Events hub. Encompasses the event lifecycle: naming, searchable or pre-filled park selection, in-park meeting spots, standard sports, host participation, editing with a locked venue, and soft-cancelling.
+* **Summary:** Enables authenticated organizers to publish and manage public meetups tied to specific NYC parks from the Create Event tab of the Events hub. Encompasses the event lifecycle: naming, start and end times, searchable or pre-filled park selection, in-park meeting spots, standard sports, host participation, editing with a locked venue, and soft-cancelling.
 * **User Stories:**
   * **[US-3.1] [Create Event Form — #22](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/22):** As an event organizer, I want the Create Event tab of Events to give me a form for the title, park, meeting spot, activity, date, time, description, and skill level so that a public meetup is published with me designated as the owner.
   * **[US-3.2] [Upcoming Events on the Park Page and Park Panel — #23](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/23):** As a recreational participant, I want to see a park's upcoming events on its page and in its map panel so that I can join activity at a place I like or see what's planned before hosting.
@@ -71,11 +71,12 @@ The Minimum Viable Product delivers a reliable, end-to-end loop for discovering 
   * **[US-3.8] [In-Park Meeting Spot — #80](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/80):** As an event organizer, I want to specify an exact meeting location or court number inside a park so that attendees know precisely where to assemble.
   * **[US-3.9] [Searchable Park Picker on Event Form — #81](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/81):** As an event organizer, I want the park pre-filled when I start from a park panel or page, or a type-ahead picker otherwise, so that I do not have to scroll through 2,000 parks.
   * **[US-3.10] [Host Participation Option — #82](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/82):** As an event organizer, I want to choose whether I am playing in my own event during creation and editing so that capacity calculations and roster displays accurately reflect active players.
+  * **[US-3.11] [Event End Time — #116](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/116):** As an event organizer, I want to set when my game ends so that players know how long it runs and the site can tell whether it's upcoming, live or ended.
 
 ---
 
 ### [Epic 4: Join and Manage Event Participation — #4](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/4)
-* **Summary:** Handles the participant side of recreational games inside Explore Events: browsing upcoming events in the Events tab, date and skill-level filters over standardized sports, a "My Events" scope on the map and list for personal schedules, joining events with concurrency-safe capacity enforcement, cancelling RSVPs, and managing attendee rosters.
+* **Summary:** Handles the participant side of recreational games inside Explore Events: browsing upcoming, live and recently ended events in the Events tab, date, skill-level and phase filters over standardized sports, a "My Events" scope on the map and list for personal schedules and history, joining events with concurrency-safe capacity enforcement, cancelling RSVPs, and managing attendee rosters.
 * **User Stories:**
   * **[US-4.1] [Browse Upcoming Events — #29](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/29):** As a user, I want to browse upcoming public events in the Events tab and inspect their title, activity, park, schedule, meeting spot, and open spots so that I can find games that match my availability.
   * **[US-4.2] [RSVP to an Event — #30](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/30):** As an authenticated recreational participant, I want to RSVP to an upcoming event with open spots so that my attendance is reserved and I appear on the roster.
@@ -84,11 +85,14 @@ The Minimum Viable Product delivers a reliable, end-to-end loop for discovering 
   * **[US-4.5] [View Roster and Remove Participants — #33](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/33):** As an event organizer, I want to view the attendee roster with profile links and remove disruptive participants if necessary so that attendance and sportsmanship are managed.
   * **[US-4.6] [Event Filters: Date, Skill Level, and Standardized Activities — #75](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/75):** As a recreational participant, I want to narrow Explore Events by date ("Today" or a custom range) and skill level, with every event using a standard sport, so that I see events that fit my schedule and ability.
   * **[US-4.7] ["My Events" Scope — #76](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/76):** As an authenticated user, I want a "My Events" scope (Attending and Hosting) on Explore Events' map and list, with a shortcut in the account menu, so that I can see my personal schedule and where it is.
+  * **[US-4.8] [Live and Ended Events — #117](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/117):** As a recreational participant, I want to see which games are upcoming, live or recently ended so that I can tell what I can still join and what's been happening.
+  * **[US-4.9] [Phase Filter — #118](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/118):** As a recreational participant, I want to choose which phases to show so that I see only the games I care about.
+  * **[US-4.10] [Phase Counts on Map Pins and Park Panels — #119](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/119):** As a recreational participant, I want map pins and park panels to show what's live, upcoming and recently ended so that I can see at a glance how active a park is and whether a game is on now.
 
 ---
 
 ### [Epic 5: Coordinate Through Event Discussions — #5](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/5)
-* **Summary:** Provides the communication layer for games: one flat, chronological discussion thread on each event page, readable by everyone, open to pre-join questions from logged-in users, with pinned organizer announcements and author, host, and administrator moderation.
+* **Summary:** Provides the communication layer for games: one flat, chronological discussion thread on each event page, readable by everyone, open to pre-join questions from logged-in users until the game ends, with pinned organizer announcements and author, host, and administrator moderation.
 * **User Stories:**
   * **[US-5.1] [Read the Event Discussion — #34](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/34):** As any visitor, I want to view the dedicated flat discussion feed on the event page so that I can read logistical questions, updates, and community chatter before joining.
   * **[US-5.2] [Post to the Event Discussion — #35](https://github.com/gcivil-nyu-org/team3-mon-fall26/issues/35):** As an authenticated user, I want to post questions or comments into an event discussion even before RSVPing so that I can clarify details before deciding to attend.
@@ -141,4 +145,3 @@ To ensure timely delivery of the core platform, the following features have been
 * [Figma Designs](https://www.figma.com/design/1rCSW2Rnvh0Ekj73DpcbAA/NYC-Active?node-id=0-1)
 * [Canva Presentation](https://canva.link/6xh3vlnsb41yfqd)
 * [Daily Scrum Notes]()
-````
